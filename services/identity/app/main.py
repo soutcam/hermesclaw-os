@@ -1,6 +1,10 @@
 from fastapi import FastAPI
+from .database import engine
+from .models import Base
 from .routes.tenants import router as tenants_router
 from .routes.workspaces import router as workspaces_router
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="HermesClaw Identity Service")
 

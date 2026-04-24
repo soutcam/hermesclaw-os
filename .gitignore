@@ -5,6 +5,7 @@ coverage/
 .venv/
 __pycache__/
 *.pyc
+*.db
 .env
 .env.local
 .DS_Store

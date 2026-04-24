@@ -1,5 +1,9 @@
 from fastapi import FastAPI
+from .database import engine
+from .models import Base
 from .routes.approvals import router as approvals_router
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="HermesClaw Approvals")
 
