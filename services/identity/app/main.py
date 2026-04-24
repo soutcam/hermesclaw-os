@@ -1,0 +1,12 @@
+from fastapi import FastAPI
+from .routes.tenants import router as tenants_router
+from .routes.workspaces import router as workspaces_router
+
+app = FastAPI(title="HermesClaw Identity Service")
+
+@app.get('/health')
+async def health():
+    return {"ok": True, "service": "identity"}
+
+app.include_router(tenants_router, prefix="/tenants", tags=["tenants"])
+app.include_router(workspaces_router, prefix="/workspaces", tags=["workspaces"])

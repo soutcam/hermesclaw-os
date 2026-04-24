@@ -1,0 +1,10 @@
+{
+  "name": "@hermesclaw/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.ts",
+  "scripts": {
+    "dev": "echo desktop dev placeholder",
+    "build": "echo desktop build placeholder"
+  }
+}
